@@ -1,0 +1,33 @@
+﻿@model List<Tacin.Models.Students>
+
+<h2>Student List</h2>
+<a href="/Profile/Create" class="btn btn-primary">Add New Student</a>
+<br />
+<br />
+
+<table class="table table-bordered">
+    <tr>
+        <th>Id</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Grade</th>
+        <th>Section</th>
+ 
+    </tr>
+
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Id</td>
+            <td>@s.Name</td>
+            <td>@s.Age</td>
+            <td>@s.Grade</td>
+            <td>@s.Section</td>
+            <td>
+                <!-- Edit and Delete links with dynamic id -->
+                <a href="@Url.Action("Edit", "Profile", new { id = s.Id })" class="btn btn-warning">Edit</a>
+                <a href="@Url.Action("Delete", "Profile", new { id = s.Id })" class="btn btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

@@ -1,0 +1,22 @@
+﻿@model Tacin.Models.Students
+
+<h2>Add New Student</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Name:</label>
+    @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+
+    <label>Age:</label>
+    @Html.TextBoxFor(m => m.Age, new { @class = "form-control" })
+
+    <label>Grade:</label>
+    @Html.TextBoxFor(m => m.Grade, new { @class = "form-control" })
+
+    <label>Section:</label>
+    @Html.TextBoxFor(m => m.Section, new { @class = "form-control" })
+
+    <br />
+    <button type="submit" class="btn btn-success">Save</button>
+}
+
